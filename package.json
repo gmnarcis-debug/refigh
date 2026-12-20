@@ -1,0 +1,14 @@
+{
+  "name": "refigh",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "تماس تصویری و صوتی گروهی رمزدار با چت و پنل مدیریت (Node.js روی Fly.io)",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

@@ -1,0 +1,40 @@
+# تنظیمات Fly.io برای برنامه «رفیق»
+app = "refigh"
+primary_region = "fra"
+
+[build]
+
+[env]
+  PORT = "8080"
+  DATA_DIR = "/data"
+
+# دیتابیس (کاربران، اتاق‌ها، فایل‌ها) روی این Volume ذخیره می‌شود.
+# قبل از دپلوی باید در داشبورد Fly یک Volume به نام data بسازید (راهنما در README.md).
+[mounts]
+  source = "data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # اتاق‌های تماس در حافظه نگه داشته می‌شوند، پس ماشین نباید خاموش شود.
+  auto_stop_machines = false
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/healthz"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory = "512mb"

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1024" />
+    <meta name="description" content="تماس تصویری تکی و گروهی با اتاق رمزدار، مستقیم در مرورگر و بدون نصب" />
+    <title>رفیق | تماس تصویری شاد و امن</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%237c5cff'/%3E%3Cpath d='M18 21h20a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H18a5 5 0 0 1-5-5V26a5 5 0 0 1 5-5Zm27 9 8-5v14l-8-5v-4Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="ambient ambient-three" aria-hidden="true"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- ===================== Lobby ===================== -->
+    <section id="lobby" class="lobby" aria-label="صفحه ورود به تماس">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="رفیق">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z" /><rect x="1" y="5" width="15" height="14" rx="2.5" /></svg>
+          </span>
+          <span>
+            <span class="brand-name">رفیق</span>
+            <span class="brand-sub">تماس تصویری شاد و امن</span>
+          </span>
+        </a>
+        <div class="top-actions">
+          <div id="user-chip" class="user-chip" hidden>
+            <button id="user-avatar" class="user-avatar avatar-face" type="button" aria-label="تغییر عکس پروفایل" title="عکس پروفایل"></button>
+            <span id="user-name" class="user-name"></span>
+            <button id="logout-btn" class="chip-btn" type="button">خروج</button>
+          </div>
+          <button id="auth-open-btn" class="btn small secondary" type="button">ورود / ثبت‌نام</button>
+        </div>
+      </header>
+
+      <div class="lobby-wrap">
+        <div class="hero">
+          <span class="eyebrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-5.6 2.1L12 18l-2.4-5.9L4 10l6.1-1.2L12 3z" /></svg>
+            تماس تصویری فارسی، رایگان و بدون نصب
+          </span>
+          <h1>با دوست‌ها و خانواده، <span class="grad">هر جای ایران</span> رو در رو حرف بزن</h1>
+          <p class="lead">یک اتاق بساز، برایش رمز بگذار و لینکش را بفرست. هر کسی رمز را داشته باشد وارد تماس می‌شود — تکی یا گروهی تا ۶ نفر، با تماس تصویری یا صوتی، چت و فرستادن فایل.</p>
+        </div>
+
+        <div class="lobby-card main-card">
+          <div id="lobby-error" class="notice error" role="alert" hidden></div>
+
+          <form id="join-form" data-mode="home" novalidate>
+            <div id="home-actions" class="home-actions">
+              <button id="create-btn" class="btn primary big" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z" /><rect x="1" y="5" width="15" height="14" rx="2.5" /></svg>
+                ساخت اتاق تماس تصویری
+              </button>
+              <button id="create-voice-btn" class="btn secondary big voice-create" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="23" /><line x1="8" y1="23" x2="16" y2="23" /></svg>
+                ساخت اتاق تماس صوتی
+              </button>
+              <p class="hint-line">اتاق جدید رمزدار است؛ فقط کسانی که رمز را دارند وارد می‌شوند.</p>
+              <div class="divider"><span>یا وارد اتاق شوی</span></div>
+              <div class="join-row">
+                <input
+                  id="room-input"
+                  class="field code-field"
+                  type="text"
+                  dir="ltr"
+                  maxlength="200"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  placeholder="کد اتاق"
+                  aria-label="کد اتاق"
+                  enterkeyhint="go"
+                />
+                <button id="join-btn" class="btn secondary" type="button">ادامه</button>
+              </div>
+            </div>
+
+            <div id="invite-box" class="invite-box" hidden>
+              <span class="invite-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
+              </span>
+              <span class="invite-text">
+                <span class="invite-kicker">به اتاق دعوت شده‌ای</span>
+                <strong id="invite-code" dir="ltr"></strong>
+                <span class="invite-hint">اسمت را بنویس، رمز اتاق را بزن و دکمه‌ی زیر را فشار بده.</span>
+              </span>
+            </div>
+
+            <div id="invite-actions" class="invite-actions" hidden>
+              <div class="avatar-pick">
+                <button id="invite-avatar-btn" class="avatar-circle avatar-pick-btn" type="button" aria-label="انتخاب عکس پروفایل از گالری">
+                  <span id="invite-avatar" class="avatar-face" aria-hidden="true"></span>
+                  <span class="avatar-cam" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+                  </span>
+                </button>
+                <div class="avatar-pick-text">
+                  <strong>عکس پروفایل</strong>
+                  <span>برای انتخاب عکس از گالری لمس کن (اختیاری)</span>
+                </div>
+              </div>
+
+              <label class="field-label" for="name-input">اسم تو</label>
+              <input
+                id="name-input"
+                class="field"
+                type="text"
+                name="name"
+                maxlength="24"
+                autocomplete="name"
+                placeholder="مثلاً علی"
+                enterkeyhint="next"
+              />
+
+              <label class="field-label" for="room-pass-input">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2.5" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+                رمز اتاق
+              </label>
+              <div class="pass-wrap">
+                <input
+                  id="room-pass-input"
+                  class="field"
+                  type="password"
+                  maxlength="64"
+                  autocomplete="off"
+                  placeholder="رمزی که صاحب اتاق گفته"
+                  enterkeyhint="go"
+                />
+                <button class="pass-toggle" type="button" data-toggle-password="room-pass-input" aria-label="نمایش رمز">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" /><circle cx="12" cy="12" r="3" /></svg>
+                </button>
+              </div>
+
+              <button id="invite-join-btn" class="btn primary big" type="submit">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z" /><rect x="1" y="5" width="15" height="14" rx="2.5" /></svg>
+                ورود به تماس
+              </button>
+              <button id="new-room-btn" class="link-btn subtle-link" type="button">نه، می‌خواهم اتاق خودم را بسازم</button>
+            </div>
+
+            <div id="lobby-busy" class="lobby-busy" aria-live="polite" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <span id="lobby-busy-text">در حال اتصال…</span>
+            </div>
+          </form>
+        </div>
+
+        <div id="my-rooms-card" class="lobby-card rooms-card" hidden>
+          <div class="section-head">
+            <div>
+              <h2>اتاق‌های من</h2>
+              <p class="section-sub">اتاق‌هایی که ساختی و رمزشان دست خودت است.</p>
+            </div>
+            <button id="my-create-btn" class="btn small primary" type="button">+ اتاق جدید</button>
+          </div>
+          <div id="my-rooms-list" class="rooms-list"></div>
+          <p id="my-rooms-empty" class="muted-line" hidden>هنوز اتاقی نساختی. با «اتاق جدید» اولین اتاق رمزدارت را بساز.</p>
+        </div>
+
+        <aside id="ad-promo" class="promo-card" aria-label="خدمات ماهواره رضایی در کرج">
+          <div class="promo-glow" aria-hidden="true"></div>
+          <div class="promo-top">
+            <span class="promo-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 0 1 10-8" /><path d="M4 15a13 13 0 0 1 13-13" /><circle cx="13" cy="15" r="2.5" /><path d="M15 17l4 4" /><path d="M9 11l4 4" /></svg>
+            </span>
+            <div class="promo-heading">
+              <strong>خدمات ماهواره رضایی</strong>
+              <span>نصب، تعمیر و فروش — در محل شما</span>
+            </div>
+            <span class="promo-city">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
+              کرج
+            </span>
+          </div>
+
+          <p class="promo-tagline">کار تمیز، سریع و مطمئن — با ضمانت رضایت</p>
+
+          <ul class="promo-services">
+            <li>
+              <span class="promo-service-icon tone-cyan" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 0 1 10-8" /><path d="M4 15a13 13 0 0 1 13-13" /><circle cx="13" cy="15" r="2.5" /><path d="M15 17l4 4" /><path d="M9 11l4 4" /></svg>
+              </span>
+              <span>نصب و تنظیم آنتن ماهواره</span>
+            </li>
+            <li>
+              <span class="promo-service-icon tone-orange" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z" /></svg>
+              </span>
+              <span>تعمیر ریسیور در منزل</span>
+            </li>
+            <li>
+              <span class="promo-service-icon tone-violet" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3" /><path d="M8 22h8" /><path d="M12 19v3" /><circle cx="8" cy="12.5" r="1.4" fill="currentColor" stroke="none" /><circle cx="12" cy="12.5" r="1.4" fill="currentColor" stroke="none" /><circle cx="16" cy="12.5" r="1.4" fill="currentColor" stroke="none" /></svg>
+              </span>
+              <span>خرید و فروش ریسیور</span>
+            </li>
+          </ul>
+
+          <div class="promo-actions">
+            <a class="btn promo-call" href="tel:09013700379" dir="ltr">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.4 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
+              <span>۰۹۰۱۳۷۰۰۳۷۹</span>
+            </a>
+            <button id="promo-copy-btn" class="btn secondary promo-copy" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+              کپی شماره
+            </button>
+          </div>
+          <p class="promo-owner">رضایی — کرج و حومه</p>
+        </aside>
+
+        <ul class="features" aria-label="امکانات">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+            تکی و گروهی تا ۶ نفر
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2.5" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+            اتاق رمزدار و خصوصی
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10" /><polyline points="1 20 1 14 7 14" /><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>
+            دوربین جلو و عقب
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+            چت متنی داخل اتاق
+          </li>
+        </ul>
+        <p class="privacy-note">تصویر و صدای تماس مستقیم بین خودتان رد و بدل می‌شود و ضبط نمی‌شود. پیام‌های متنی هم جایی ذخیره نمی‌شوند.</p>
+      </div>
+    </section>
+
+    <!-- ===================== Call ===================== -->
+    <section id="call" class="call" aria-label="اتاق تماس" hidden>
+      <header class="call-bar">
+        <div class="room-chip">
+          <span class="room-caption">اتاق</span>
+          <code id="room-code" dir="ltr">------</code>
+          <span class="chip-sep" aria-hidden="true"></span>
+          <span id="room-title" class="room-title"></span>
+          <span class="chip-sep" aria-hidden="true"></span>
+          <span id="participant-count">۱ نفر</span>
+          <span id="call-mode-chip" class="call-mode-chip" title="تماس تصویری">تصویری</span>
+          <span class="lock-pill" title="این اتاق رمز دارد" aria-label="اتاق رمزدار">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2.5" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+          </span>
+        </div>
+        <div class="call-bar-end">
+          <button id="profile-btn" class="call-avatar avatar-circle" type="button" aria-label="انتخاب عکس پروفایل" title="عکس پروفایل">
+            <span id="call-avatar" class="avatar-face" aria-hidden="true"></span>
+            <span class="avatar-cam" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+            </span>
+          </button>
+          <button id="copy-link-btn" class="ghost-btn" type="button" aria-label="کپی لینک دعوت">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+            <span>کپی لینک <span class="long-label">دعوت</span></span>
+          </button>
+        </div>
+      </header>
+
+      <div id="call-ad" class="call-ad">
+        <span class="call-ad-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 0 1 10-8" /><path d="M4 15a13 13 0 0 1 13-13" /><circle cx="13" cy="15" r="2.5" /><path d="M15 17l4 4" /><path d="M9 11l4 4" /></svg>
+        </span>
+        <span class="call-ad-text"><strong>خدمات ماهواره رضایی</strong> · نصب، تعمیر و فروش ریسیور در کرج</span>
+        <a class="call-ad-call" href="tel:09013700379" dir="ltr">۰۹۰۱۳۷۰۰۳۷۹</a>
+        <button id="call-ad-close" class="call-ad-close" type="button" aria-label="بستن تبلیغ">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+
+      <div id="reconnect-banner" class="banner" role="status" hidden>
+        <span class="spinner tiny" aria-hidden="true"></span>
+        <span id="reconnect-text">اتصال به سرور قطع شد. در حال تلاش دوباره…</span>
+      </div>
+
+      <main class="stage">
+        <div id="video-grid" class="video-grid" data-count="1"></div>
+        <div id="waiting-card" class="waiting-card" hidden>
+          <span class="waiting-spark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></svg>
+          </span>
+          <span class="waiting-text">
+            <strong>اتاق آماده است</strong>
+            <span class="waiting-sub">لینک را بفرست؛ هر نفر که وارد شود، کادر تصویر خودش را دارد (تا ۶ نفر).</span>
+          </span>
+          <button id="waiting-copy-btn" class="waiting-copy" type="button">کپی لینک</button>
+        </div>
+      </main>
+
+      <footer class="controls" aria-label="کنترل‌های تماس">
+        <button id="mic-btn" class="control" type="button" aria-pressed="true" aria-label="قطع میکروفون">
+          <span class="control-icon">
+            <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="23" /><line x1="8" y1="23" x2="16" y2="23" /></svg>
+            <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="1" y1="1" x2="23" y2="23" /><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6" /><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23" /><line x1="12" y1="19" x2="12" y2="23" /><line x1="8" y1="23" x2="16" y2="23" /></svg>
+          </span>
+          <span class="control-label">صدا</span>
+        </button>
+
+        <button id="cam-btn" class="control" type="button" aria-pressed="true" aria-label="خاموش کردن دوربین">
+          <span class="control-icon">
+            <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2.5" /></svg>
+            <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10" /><line x1="1" y1="1" x2="23" y2="23" /></svg>
+          </span>
+          <span class="control-label">دوربین</span>
+        </button>
+
+        <button id="flip-btn" class="control" type="button" aria-label="جابه‌جایی دوربین جلو و عقب" title="جابه‌جایی دوربین جلو و عقب">
+          <span class="control-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10" /><polyline points="1 20 1 14 7 14" /><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg>
+          </span>
+          <span class="control-label">جلو / عقب</span>
+        </button>
+
+        <button id="chat-btn" class="control" type="button" aria-label="چت اتاق" aria-expanded="false" title="چت اتاق">
+          <span class="control-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+            <span id="chat-badge" class="chat-badge" hidden></span>
+          </span>
+          <span class="control-label">چت</span>
+        </button>
+
+        <button id="hangup-btn" class="control danger" type="button" aria-label="پایان تماس">
+          <span class="control-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91" /><line x1="23" y1="1" x2="1" y2="23" /></svg>
+          </span>
+          <span class="control-label">پایان</span>
+        </button>
+      </footer>
+
+      <div id="chat-scrim" class="chat-scrim" hidden></div>
+      <aside id="chat-panel" class="chat-panel" role="dialog" aria-label="چت اتاق" hidden>
+        <header class="chat-head">
+          <div class="chat-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+            <span>پیام‌های اتاق</span>
+          </div>
+          <button id="chat-close-btn" class="chat-close" type="button" aria-label="بستن چت">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+          </button>
+        </header>
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="پیام‌ها">
+          <p id="chat-empty" class="chat-empty">هنوز پیامی نیست. اولین پیام یا فایل را بفرست.</p>
+        </div>
+        <form id="chat-form" class="chat-form" autocomplete="off">
+          <button id="chat-file-btn" class="chat-attach" type="button" aria-label="فرستادن فایل" title="فرستادن فایل (حداکثر ۲ مگابایت)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" /></svg>
+          </button>
+          <input id="chat-file" type="file" hidden />
+          <input
+            id="chat-input"
+            class="chat-input"
+            type="text"
+            maxlength="500"
+            placeholder="پیامت را بنویس…"
+            aria-label="متن پیام"
+            enterkeyhint="send"
+          />
+          <button id="chat-send-btn" class="chat-send" type="submit" aria-label="فرستادن پیام">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
+          </button>
+        </form>
+      </aside>
+    </section>
+
+    <!-- ===================== Auth modal ===================== -->
+    <div id="auth-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+      <div class="modal-backdrop" data-close-modal="auth-modal"></div>
+      <div class="modal-card">
+        <button id="auth-close" class="modal-close" type="button" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+        <div class="modal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+        </div>
+        <h2 id="auth-title">ورود به رفیق</h2>
+        <p class="modal-sub">برای ساخت اتاق رمزدار، یک حساب ساده بساز. ورود به اتاق دیگران به حساب نیازی ندارد.</p>
+
+        <div class="auth-tabs" role="tablist">
+          <button id="auth-tab-login" class="auth-tab is-active" type="button" role="tab" aria-selected="true">ورود</button>
+          <button id="auth-tab-register" class="auth-tab" type="button" role="tab" aria-selected="false">ثبت‌نام</button>
+        </div>
+
+        <div id="auth-error" class="notice error" role="alert" hidden></div>
+
+        <form id="auth-form" novalidate>
+          <label class="field-label" for="auth-username">نام کاربری</label>
+          <input id="auth-username" class="field" type="text" dir="ltr" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="مثلاً ali_karaji" enterkeyhint="next" />
+
+          <div id="register-name-field" hidden>
+            <label class="field-label" for="auth-displayname">نام نمایشی</label>
+            <input id="auth-displayname" class="field" type="text" maxlength="24" autocomplete="name" placeholder="مثلاً علی رضایی" enterkeyhint="next" />
+          </div>
+
+          <label class="field-label" for="auth-password">رمز عبور</label>
+          <div class="pass-wrap">
+            <input id="auth-password" class="field" type="password" maxlength="72" autocomplete="current-password" placeholder="حداقل ۴ کاراکتر" enterkeyhint="done" />
+            <button class="pass-toggle" type="button" data-toggle-password="auth-password" aria-label="نمایش رمز">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" /><circle cx="12" cy="12" r="3" /></svg>
+            </button>
+          </div>
+
+          <button id="auth-submit" class="btn primary big" type="submit">ورود</button>
+        </form>
+        <p class="modal-foot">
+          <button id="auth-switch" class="link-btn" type="button">حساب نداری؟ ثبت‌نام کن</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- ===================== Create room modal ===================== -->
+    <div id="create-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="create-title-h" hidden>
+      <div class="modal-backdrop" data-close-modal="create-modal"></div>
+      <div class="modal-card">
+        <button id="create-close" class="modal-close" type="button" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+        <div class="modal-icon tone-violet" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z" /><rect x="1" y="5" width="15" height="14" rx="2.5" /></svg>
+        </div>
+        <h2 id="create-title-h">ساخت اتاق جدید</h2>
+        <p class="modal-sub">یک رمز برای اتاقت بگذار. فقط کسانی که این رمز را دارند می‌توانند وارد شوند.</p>
+
+        <div id="create-error" class="notice error" role="alert" hidden></div>
+
+        <form id="create-form" novalidate>
+          <div class="mode-pick" role="radiogroup" aria-label="نوع تماس">
+            <button id="create-mode-video" class="mode-option is-active" type="button" role="radio" aria-checked="true" data-mode="video">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z" /><rect x="1" y="5" width="15" height="14" rx="2.5" /></svg>
+              تماس تصویری
+            </button>
+            <button id="create-mode-voice" class="mode-option" type="button" role="radio" aria-checked="false" data-mode="voice">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="23" /><line x1="8" y1="23" x2="16" y2="23" /></svg>
+              تماس صوتی
+            </button>
+          </div>
+          <label class="field-label" for="create-title">اسم اتاق <span class="optional">(اختیاری)</span></label>
+          <input id="create-title" class="field" type="text" maxlength="40" placeholder="مثلاً دورهمی شب یلدا" enterkeyhint="next" />
+
+          <label class="field-label" for="create-password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2.5" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+            رمز اتاق
+          </label>
+          <div class="pass-wrap">
+            <input id="create-password" class="field" type="password" maxlength="64" autocomplete="new-password" placeholder="حداقل ۴ کاراکتر" enterkeyhint="done" />
+            <button class="pass-toggle" type="button" data-toggle-password="create-password" aria-label="نمایش رمز">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" /><circle cx="12" cy="12" r="3" /></svg>
+            </button>
+          </div>
+          <p class="hint-line">این رمز را به دوست‌هایت بگو. بدون رمز، کسی نمی‌تواند وارد اتاق شود.</p>
+
+          <button id="create-submit" class="btn primary big" type="submit">ساخت اتاق و شروع تماس</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===================== Profile photo modal ===================== -->
+    <div id="profile-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" hidden>
+      <div class="modal-backdrop" data-close-modal="profile-modal"></div>
+      <div class="modal-card profile-card">
+        <button id="profile-close" class="modal-close" type="button" data-close-modal="profile-modal" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+        <div class="profile-hero">
+          <button id="profile-preview-btn" class="avatar-xl avatar-circle avatar-pick-btn" type="button" aria-label="انتخاب عکس از گالری">
+            <span id="profile-preview" class="avatar-face" aria-hidden="true"></span>
+            <span class="avatar-cam" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" /><circle cx="12" cy="13" r="4" /></svg>
+            </span>
+          </button>
+          <h2 id="profile-title">عکس پروفایل</h2>
+          <p id="profile-name" class="profile-name"></p>
+          <p class="modal-sub">عکس دلخواهت را از گالری انتخاب کن. عکس کامل و بدون برش نشان داده می‌شود؛ دیگران با کلیک روی آن، عکس را بزرگ می‌بینند.</p>
+        </div>
+        <div id="profile-error" class="notice error" role="alert" hidden></div>
+        <div class="profile-actions">
+          <button id="profile-pick-btn" class="btn primary big" type="button">انتخاب عکس از گالری</button>
+          <button id="profile-remove-btn" class="btn secondary" type="button">حذف عکس</button>
+        </div>
+        <p id="profile-hint" class="profile-hint"></p>
+      </div>
+    </div>
+
+    <!-- ===================== Photo viewer ===================== -->
+    <div id="photo-modal" class="modal photo-modal" role="dialog" aria-modal="true" aria-labelledby="photo-name" hidden>
+      <div class="modal-backdrop" data-close-modal="photo-modal"></div>
+      <div class="photo-card" role="document">
+        <button id="photo-close" class="modal-close photo-close" type="button" data-close-modal="photo-modal" aria-label="بستن عکس">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+        <img id="photo-full" class="photo-full" alt="عکس پروفایل" />
+        <p id="photo-name" class="photo-name"></p>
+      </div>
+    </div>
+
+    <input id="avatar-file" type="file" accept="image/*" hidden />
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
